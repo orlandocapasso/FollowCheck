@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: 'rgb(var(--background) / <alpha-value>)',
+                        surface: 'rgb(var(--surface) / <alpha-value>)',
+                        'surface-highlight': 'rgb(var(--surface-highlight) / <alpha-value>)',
+                        primary: {
+                            DEFAULT: 'rgb(var(--primary) / <alpha-value>)',
+                            foreground: 'rgb(var(--primary-foreground) / <alpha-value>)',
+                            hover: 'rgb(var(--primary-hover) / <alpha-value>)'
+                        },
+                        status: {
+                            error: 'rgb(var(--status-error) / <alpha-value>)',
+                            success: 'rgb(var(--status-success) / <alpha-value>)',
+                            warning: 'rgb(var(--status-warning) / <alpha-value>)',
+                            info: 'rgb(var(--status-info) / <alpha-value>)'
+                        },
+                        text: {
+                            primary: 'rgb(var(--text-primary) / <alpha-value>)',
+                            secondary: 'rgb(var(--text-secondary) / <alpha-value>)',
+                            muted: 'rgb(var(--text-muted) / <alpha-value>)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Inter', 'sans-serif'], // Unify fonts for cleaner look
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    animation: {
+                        fadeIn: 'fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        slideUp: 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        pulse: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            'from': { opacity: 0, transform: 'translateY(10px) scale(0.98)' },
+                            'to': { opacity: 1, transform: 'translateY(0) scale(1)' }
+                        },
+                        slideUp: {
+                            'from': { opacity: 0, transform: 'translateY(20px)' },
+                            'to': { opacity: 1, transform: 'translateY(0)' }
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px -5px rgba(251, 191, 36, 0.15)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.3)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            /* Light Mode Colors (Zinc-based) */
+            --background: 250 250 250;
+            /* Zinc 50 */
+            --surface: 255 255 255;
+            /* White */
+            --surface-highlight: 244 244 245;
+            /* Zinc 100 */
+
+            --primary: 245 158 11;
+            /* Amber 500 */
+            --primary-foreground: 255 255 255;
+            --primary-hover: 217 119 6;
+            /* Amber 600 */
+
+            --text-primary: 24 24 27;
+            /* Zinc 900 */
+            --text-secondary: 82 82 91;
+            /* Zinc 600 */
+            --text-muted: 113 113 122;
+            /* Zinc 500 */
+
+            --status-error: 239 68 68;
+            --status-success: 16 185 129;
+            --status-warning: 245 158 11;
+            --status-info: 59 130 246;
+
+            --border: 228 228 231;
+            /* Zinc 200 */
+        }
+
+        .dark {
+            /* Dark Mode Colors */
+            --background: 9 9 11;
+            /* Zinc 950 */
+            --surface: 24 24 27;
+            /* Zinc 900 */
+            --surface-highlight: 39 39 42;
+            /* Zinc 800 */
+
+            --primary: 251 191 36;
+            /* Amber 400 */
+            --primary-foreground: 0 0 0;
+            --primary-hover: 252 211 77;
+            /* Amber 300 */
+
+            --text-primary: 250 250 250;
+            /* Zinc 50 */
+            --text-secondary: 161 161 170;
+            /* Zinc 400 */
+            --text-muted: 82 82 91;
+            /* Zinc 600 */
+
+            --status-error: 239 68 68;
+            --status-success: 16 185 129;
+            --status-warning: 245 158 11;
+            --status-info: 59 130 246;
+
+            --border: 255 255 255;
+        }
+
+        body {
+            background-color: rgb(var(--background));
+            color: rgb(var(--text-primary));
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+            mix-blend-mode: overlay;
+        }
+
+        /* --border is now defined in :root/.dark */
+
+        .glass {
+            background: rgb(var(--surface) / 0.8);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgb(var(--border) / 0.1);
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.5);
+        }
+
+        .upload-zone {
+            transition: all 0.3s ease;
+        }
+
+        .upload-zone:hover {
+            border-color: #D4F468;
+            background: rgba(212, 244, 104, 0.05);
+        }
+
+        .upload-zone.dragover {
+            border-color: #D4F468;
+            background: rgba(212, 244, 104, 0.1);
+            transform: scale(1.02);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0A0A0B;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #52525B;
+        }
+
+        .hidden-page {
+            display: none !important;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 16px;
+            border-radius: 8px;
+            background: #0A0A0B;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            transform: translateY(100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 350px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-success {
+            border-left: 4px solid #D4F468;
+        }
+
+        .toast-error {
+            border-left: 4px solid #FF453A;
+        }
+
+        .toast-info {
+            border-left: 4px solid #64D2FF;
+        }
+
+        .result-item {
+            transition: all 0.2s ease;
+        }
+
+        .result-item:hover {
+            background: rgb(var(--surface-highlight));
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 5, 5, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('landing')">
+                    <i data-lucide="instagram" class="w-6 h-6 text-primary"></i>
+                    <span class="font-heading font-bold text-lg">FollowCheck</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="showPage('dashboard')"
+                        class="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-surface-highlight text-text-secondary hover:text-text-primary transition-colors">
+                        <i data-lucide="history" class="w-4 h-4"></i><span class="hidden sm:inline">Storico</span>
+                    </button>
+                    <button onclick="toggleTheme()"
+                        class="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-surface-highlight text-text-secondary hover:text-text-primary transition-colors">
+                        <i data-lucide="sun" id="theme-icon" class="w-4 h-4"></i>
+                    </button>
+                    <!-- GitHub link removed -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-16 min-h-screen">
+
+        <!-- PAGE LANDING -->
+        <div id="page-landing"
+            class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center min-h-[80vh]">
+            <!-- Hero -->
+            <div class="text-center mb-16 animate-fadeIn w-full">
+                <div
+                    class="inline-flex items-center justify-center p-3 mb-6 rounded-2xl bg-surface-highlight border border-border shadow-glow">
+                    <i data-lucide="instagram" class="w-8 h-8 text-primary"></i>
+                </div>
+                <h1
+                    class="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 text-text-primary">
+                    FollowCheck
+                </h1>
+                <p class="text-text-secondary text-xl max-w-2xl mx-auto leading-relaxed">
+                    Analisi dei tuoi follower semplice, sicura e privata.<br>
+                    <span class="text-primary font-medium">Nessun login richiesto.</span>
+                </p>
+            </div>
+
+            <!-- Upload -->
+            <div class="w-full max-w-3xl grid md:grid-cols-2 gap-6 animate-slideUp" style="animation-delay: 0.1s;">
+                <div id="drop-followers"
+                    class="upload-zone group border border-border bg-surface hover:bg-surface-highlight rounded-2xl p-10 text-center cursor-pointer relative transition-all duration-300 hover:shadow-glow hover:border-primary/50"
+                    onclick="document.getElementById('file-followers').click()">
+                    <input type="file" id="file-followers" accept=".json" class="hidden"
+                        onchange="handleFileSelect('followers')">
+                    <div id="content-followers"
+                        class="space-y-4 text-text-secondary transition-transform group-hover:scale-105 duration-300">
+                        <div
+                            class="w-16 h-16 mx-auto bg-surface-highlight rounded-full flex items-center justify-center mb-2 group-hover:bg-primary/20 transition-colors">
+                            <i data-lucide="users"
+                                class="w-8 h-8 text-text-primary group-hover:text-primary transition-colors"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-text-primary text-lg">Carica Follower</p>
+                            <p
+                                class="text-text-muted text-sm mt-1 font-mono bg-surface-highlight inline-block px-2 py-0.5 rounded">
+                                followers_1.json</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="drop-following"
+                    class="upload-zone group border border-border bg-surface hover:bg-surface-highlight rounded-2xl p-10 text-center cursor-pointer relative transition-all duration-300 hover:shadow-glow hover:border-primary/50"
+                    onclick="document.getElementById('file-following').click()">
+                    <input type="file" id="file-following" accept=".json" class="hidden"
+                        onchange="handleFileSelect('following')">
+                    <div id="content-following"
+                        class="space-y-4 text-text-secondary transition-transform group-hover:scale-105 duration-300">
+                        <div
+                            class="w-16 h-16 mx-auto bg-surface-highlight rounded-full flex items-center justify-center mb-2 group-hover:bg-primary/20 transition-colors">
+                            <i data-lucide="user-plus"
+                                class="w-8 h-8 text-text-primary group-hover:text-primary transition-colors"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-text-primary text-lg">Carica Seguiti</p>
+                            <p
+                                class="text-text-muted text-sm mt-1 font-mono bg-surface-highlight inline-block px-2 py-0.5 rounded">
+                                following.json</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tutorial Section -->
+            <div class="w-full max-w-4xl mt-12 animate-slideUp" style="animation-delay: 0.2s;">
+                <div class="text-center mb-8">
+                    <h3
+                        class="font-heading text-2xl font-bold mb-4 flex items-center justify-center gap-2 text-text-primary">
+                        <i data-lucide="help-circle" class="w-6 h-6 text-primary"></i>
+                        Come ottenere i file
+                    </h3>
+
+                    <!-- Tabs -->
+                    <div class="inline-flex bg-surface border border-border rounded-full p-1.5 shadow-sm">
+                        <button onclick="setTutorialTab('text')" id="tab-btn-text"
+                            class="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-primary text-black shadow-lg shadow-primary/25">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            Guida Scritta
+                        </button>
+                        <button onclick="setTutorialTab('video')" id="tab-btn-video"
+                            class="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 text-text-secondary hover:text-text-primary hover:bg-surface-highlight">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                            Video Tutorial
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video Content -->
+                <div id="tutorial-content-video" class="hidden w-full max-w-3xl mx-auto">
+                    <div
+                        class="relative w-full rounded-2xl overflow-hidden border border-border shadow-2xl bg-black aspect-video group">
+                        <video controls class="w-full h-full object-contain" poster="" id="tutorial-player">
+                            <source src="videotutorial.mp4" type="video/mp4">
+                            Il tuo browser non supporta il tag video.
+                        </video>
+                    </div>
+                    <p class="text-center text-text-muted text-sm mt-4">
+                        Guarda il video per vedere i passaggi esatti da eseguire su Instagram
+                    </p>
+                </div>
+                <!-- Embedded Video Data (will be loaded via JavaScript) -->
+                <script id="video-data" type="application/octet-stream">VIDEO_BASE64_PLACEHOLDER</script>
+                <script>
+                    (function () {
+                        const videoDataScript = document.getElementById('video-data');
+                        if (videoDataScript && videoDataScript.textContent.length > 100) {
+                            try {
+                                const base64 = videoDataScript.textContent.trim();
+                                const binaryString = atob(base64);
+                                const bytes = new Uint8Array(binaryString.length);
+                                for (let i = 0; i < binaryString.length; i++) {
+                                    bytes[i] = binaryString.charCodeAt(i);
+                                }
+                                const blob = new Blob([bytes], { type: 'video/mp4' });
+                                const blobUrl = URL.createObjectURL(blob);
+                                const video = document.getElementById('tutorial-player');
+                                if (video) {
+                                    video.src = blobUrl;
+                                    video.load();
+                                }
+                            } catch (e) {
+                                console.log('Video embedded data not available, using file fallback');
+                            }
+                        }
+                    })();
+                </script>
+
+                <!-- Text Content -->
+                <div id="tutorial-content-text"
+                    class="w-full max-w-3xl mx-auto p-8 rounded-2xl border border-border bg-surface/50">
+                    <ol class="space-y-4 text-text-secondary list-decimal pl-5 marker:text-primary marker:font-bold">
+                        <li class="pl-2">vai su Instagram web, da computer</li>
+                        <li class="pl-2">vai in basso a sinistro su altro, impostazioni</li>
+                        <li class="pl-2">vai su centro di gestione account di Meta e clicca sulla scritta "Vedi altro
+                            nel
+                            centro gestione account"</li>
+                        <li class="pl-2">vai su le tue informazioni e autorizzazioni, poi su esporta le tue informazioni
+                        </li>
+                        <li class="pl-2">crea esportazione, clicca sul tuo account Instagram</li>
+                        <li class="pl-2">clicca su Esporta sul Dispositivo, ora bisogna cliccare su "Personalizza
+                            informazioni" e lasciare il &#9989; solo su "contatti "e su "follower e persone/ pagine
+                            seguite"
+                        </li>
+                        <li class="pl-2">Intervallo di date mettere Semore</li>
+                        <li class="pl-2">cambia il "formato" da HTML a JSON</li>
+                        <li class="pl-2">Ok ora abbiamo finito cliccare su avvia esportazione. Inserire la password del
+                            proprio account, andare su continua e aspettare che stesso Instagram ci dia i file
+                            necessari.
+                        </li>
+                        <li class="pl-2">dopo che Instagram ci ha dato i file .zip dobbiamo fare estrai tutto qui poi,
+                            dobbiamo cercare nel file che abbiamo appena estratto i file che ci richiede il sito che
+                            sono
+                            Followers_1.json e Following.json e lasciare fare al sito.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Analyze Button -->
+            <div class="mt-12 text-center animate-slideUp" style="animation-delay: 0.3s;">
+                <button id="btn-analyze" onclick="startAnalysis()" disabled
+                    class="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-black transition-all duration-200 bg-primary font-heading rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-primary-hover hover:scale-105 shadow-glow">
+                    <span class="mr-2 text-lg">Avvia Analisi</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5 transition-transform group-hover:translate-x-1"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- PAGE RESULTS -->
+        <div id="page-results" class="hidden-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="animate-fadeIn">
+                <!-- Header -->
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <button onclick="showPage('landing')"
+                            class="flex items-center gap-2 text-text-secondary hover:text-white transition-colors mb-4">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            Torna all'analisi
+                        </button>
+                        <h2 class="font-heading text-3xl font-bold">Risultati dell'analisi</h2>
+                        <p class="text-text-secondary">Generato il <span id="analysis-date"></span></p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="exportResults()"
+                            class="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-4 py-2 rounded-md transition-colors">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            Esporta CSV
+                        </button>
+                        <button onclick="copyResults()"
+                            class="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-4 py-2 rounded-md transition-colors">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            Copia usernames
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="grid md:grid-cols-4 gap-6 mb-12">
+                    <div class="glass rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-text-secondary">Persone che segui</span>
+                            <i data-lucide="user-plus" class="w-5 h-5 text-status-info"></i>
+                        </div>
+                        <p class="text-3xl font-bold" id="following-count">0</p>
+                    </div>
+
+                    <div class="glass rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-text-secondary">I tuoi follower</span>
+                            <i data-lucide="users" class="w-5 h-5 text-status-success"></i>
+                        </div>
+                        <p class="text-3xl font-bold" id="followers-count">0</p>
+                    </div>
+
+                    <div class="glass rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-text-secondary">Non ti seguono</span>
+                            <i data-lucide="user-minus" class="w-5 h-5 text-status-error"></i>
+                        </div>
+                        <p class="text-3xl font-bold" id="not-following-back-count">0</p>
+                    </div>
+
+                    <div class="glass rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-text-secondary">Ti seguono e tu li segui</span>
+                            <i data-lucide="users-2" class="w-5 h-5 text-status-success"></i>
+                        </div>
+                        <p class="text-3xl font-bold" id="mutual-follows-count">0</p>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation & Controls -->
+                <div class="glass rounded-xl overflow-hidden mb-6">
+                    <div
+                        class="border-b border-border flex flex-col sm:flex-row justify-between items-center bg-surface">
+                        <div class="flex w-full sm:w-auto">
+                            <button id="tab-not-following-back"
+                                class="flex-1 py-4 px-6 text-center font-medium border-b-2 border-primary text-primary bg-primary/10 transition-colors"
+                                onclick="switchTab('not-following-back')">
+                                <i data-lucide="user-minus" class="w-4 h-4 inline mr-2"></i>
+                                Non ti seguono (<span id="tab-not-following-count">0</span>)
+                            </button>
+                            <button id="tab-you-dont-follow"
+                                class="flex-1 py-4 px-6 text-center font-medium text-text-secondary hover:text-text-primary transition-colors border-b-2 border-transparent"
+                                onclick="switchTab('you-dont-follow')">
+                                <i data-lucide="user-x" class="w-4 h-4 inline mr-2"></i>
+                                Non segui (<span id="tab-you-dont-follow-count">0</span>)
+                            </button>
+                        </div>
+
+                        <!-- Search Bar -->
+                        <div class="p-3 w-full sm:w-auto">
+                            <div class="relative">
+                                <i data-lucide="search"
+                                    class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-secondary"></i>
+                                <input type="text" id="search-input" placeholder="Cerca username o nome..."
+                                    class="bg-surface border border-border rounded-full py-2 pl-10 pr-4 text-sm w-full sm:w-64 focus:outline-none focus:border-primary/50 text-text-primary placeholder-text-muted transition-all"
+                                    oninput="handleSearch(this.value)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Contents Container -->
+                    <div id="results-container" class="min-h-[400px]">
+                        <!-- Dynamic Content Loaded Here -->
+                        <div class="p-6">
+                            <div class="mb-4 flex justify-between items-end">
+                                <div>
+                                    <h3 id="current-list-title"
+                                        class="font-heading text-xl font-bold flex items-center gap-2">
+                                        <!-- Title set by JS -->
+                                    </h3>
+                                    <p id="current-list-desc" class="text-text-secondary text-sm mt-1">
+                                        <!-- Desc set by JS -->
+                                    </p>
+                                </div>
+                                <div class="text-sm text-text-muted">
+                                    <span id="showing-range">0-0</span> di <span id="total-items">0</span>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto rounded-lg border border-border">
+                                <table class="w-full">
+                                    <thead class="bg-surface-highlight text-text-secondary text-sm font-medium">
+                                        <tr>
+                                            <th class="text-left p-4 cursor-pointer hover:text-text-primary transition-colors"
+                                                onclick="handleSort('index')">#</th>
+                                            <th class="text-left p-4 cursor-pointer hover:text-white transition-colors"
+                                                onclick="handleSort('username')">
+                                                Username <i data-lucide="arrow-up-down"
+                                                    class="w-3 h-3 inline ml-1 opacity-50"></i>
+                                            </th>
+                                            <th class="text-left p-4 cursor-pointer hover:text-white transition-colors"
+                                                onclick="handleSort('name')">
+                                                Nome Profilo <i data-lucide="arrow-up-down"
+                                                    class="w-3 h-3 inline ml-1 opacity-50"></i>
+                                            </th>
+                                            <th class="text-left p-4 w-40">Azioni</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="results-table-body">
+                                        <!-- Content will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Empty State -->
+                            <div id="empty-state" class="hidden py-16 text-center">
+                                <div
+                                    class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 mb-4">
+                                    <i data-lucide="search-x" class="w-8 h-8 text-text-muted"></i>
+                                </div>
+                                <h4 class="text-lg font-medium mb-1">Nessun risultato trovato</h4>
+                                <p class="text-text-secondary text-sm">Prova a cercare con un altro termine</p>
+                            </div>
+
+                            <!-- Success State (e.g. 0 people not following back) -->
+                            <div id="success-state" class="hidden py-16 text-center">
+                                <i data-lucide="check-circle" class="w-16 h-16 text-status-success mx-auto mb-4"></i>
+                                <h4 class="font-heading text-xl font-bold mb-2">Perfetto!</h4>
+                                <p id="success-message" class="text-text-secondary">Tutte le persone che segui ti
+                                    seguono a loro volta.</p>
+                            </div>
+
+                            <!-- Pagination -->
+                            <div id="pagination-controls" class="mt-6 flex items-center justify-center gap-2">
+                                <button onclick="changePage(-1)" id="btn-prev"
+                                    class="p-2 rounded-md bg-white/5 hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                </button>
+                                <span id="page-display" class="text-sm font-medium px-4">Pagina 1 di 1</span>
+                                <button onclick="changePage(1)" id="btn-next"
+                                    class="p-2 rounded-md bg-white/5 hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="mt-8 grid md:grid-cols-2 gap-6">
+                <div class="glass rounded-xl p-6">
+                    <h4 class="font-heading font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="bar-chart" class="w-5 h-5"></i>
+                        Statistiche
+                    </h4>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-text-secondary">Rapporto follower/seguendo</span>
+                                <span id="follow-ratio">0%</span>
+                            </div>
+                            <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div id="follow-ratio-bar" class="h-full bg-primary rounded-full" style="width: 0%">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-sm">
+                            <div class="flex justify-between py-2 border-b border-white/10">
+                                <span class="text-text-secondary">Followback rate</span>
+                                <span id="followback-rate">0%</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-white/10">
+                                <span class="text-text-secondary">Account verificati</span>
+                                <span id="verified-count">0</span>
+                            </div>
+                            <div class="flex justify-between py-2">
+                                <span class="text-text-secondary">Account privati</span>
+                                <span id="private-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-xl p-6">
+                    <h4 class="font-heading font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                        Consigli
+                    </h4>
+                    <ul class="space-y-3 text-text-secondary">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-status-success mt-0.5"></i>
+                            <span>Considera di smettere di seguire account che non ti seguono</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-status-success mt-0.5"></i>
+                            <span>Mantieni un rapporto follower/seguendo equilibrato (>70%)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-status-success mt-0.5"></i>
+                            <span>Analizza regolarmente la tua lista di follower</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-white/5 rounded-lg">
+                        <p class="text-sm text-text-secondary">
+                            <i data-lucide="info" class="w-4 h-4 inline mr-2"></i>
+                            Suggerimento: I link "Visita profilo" potrebbero non funzionare per account con username
+                            speciali.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- PAGE DASHBOARD -->
+        <div id="page-dashboard" class="hidden-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="animate-fadeIn">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <button onclick="showPage('landing')"
+                            class="flex items-center gap-2 text-text-secondary hover:text-white transition-colors mb-4">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            Torna all'analisi
+                        </button>
+                        <h2 class="font-heading text-3xl font-bold">Storico analisi</h2>
+                        <p class="text-text-secondary">Cronologia delle tue analisi precedenti</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-xl overflow-hidden">
+                    <div class="p-6 border-b border-white/10">
+                        <h3 class="font-heading text-xl font-bold">Analisi salvate</h3>
+                    </div>
+
+                    <div id="history-list" class="p-6">
+                        <div class="text-center py-12">
+                            <i data-lucide="history" class="w-16 h-16 text-text-muted mx-auto mb-4"></i>
+                            <h4 class="font-heading text-lg font-bold mb-2">Nessuna analisi salvata</h4>
+                            <p class="text-text-secondary mb-4">Le tue analisi future appariranno qui</p>
+                            <button onclick="showPage('landing')"
+                                class="text-primary hover:text-primary-hover font-medium">
+                                Esegui la tua prima analisi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="animate-pulse mb-4">
+            <i data-lucide="loader-circle" class="w-16 h-16 text-primary animate-spin"></i>
+        </div>
+        <h3 class="font-heading text-xl font-bold mb-2">Analisi in corso</h3>
+        <p class="text-text-secondary max-w-md text-center" id="loading-message">Sto analizzando i tuoi dati...</p>
+        <div class="mt-4 w-64 h-2 bg-white/10 rounded-full overflow-hidden">
+            <div id="loading-progress" class="h-full bg-primary rounded-full" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <div id="toast-icon"></div>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <script>
+        // App State
+        let state = {
+            followers: null,
+            following: null,
+            currentAnalysis: null,
+            history: JSON.parse(localStorage.getItem('followcheck_history')) || [],
+            view: {
+                currentTab: 'not-following-back', // 'not-following-back' or 'you-dont-follow'
+                searchQuery: '',
+                currentPage: 1,
+                itemsPerPage: 50,
+                sortBy: 'username', // 'index', 'username', 'name'
+                sortOrder: 'asc' // 'asc' or 'desc'
+            }
+        };
+
+        // DOM Elements
+        const elements = {
+            btnAnalyze: document.getElementById('btn-analyze'),
+            dropFollowers: document.getElementById('drop-followers'),
+            dropFollowing: document.getElementById('drop-following'),
+            contentFollowers: document.getElementById('content-followers'),
+            contentFollowing: document.getElementById('content-following'),
+            loadingOverlay: document.getElementById('loading-overlay'),
+            loadingMessage: document.getElementById('loading-message'),
+            loadingProgress: document.getElementById('loading-progress'),
+            resultsBody: document.getElementById('results-table-body'),
+            searchInput: document.getElementById('search-input'),
+            paginationControls: document.getElementById('pagination-controls')
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize icons
+            lucide.createIcons();
+
+            // Set theme from localStorage
+            if (localStorage.getItem('fc_theme') === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').setAttribute('data-lucide', 'moon');
+                lucide.createIcons();
+            }
+
+            // Setup drag and drop
+            setupDragAndDrop();
+
+            // Load history if exists
+            if (state.history.length > 0) {
+                updateHistoryDisplay();
+            }
+        });
+
+        // Theme toggle
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('fc_theme', isDark ? 'dark' : 'light');
+            document.getElementById('theme-icon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.getElementById('page-landing').classList.add('hidden-page');
+            document.getElementById('page-results').classList.add('hidden-page');
+            document.getElementById('page-dashboard').classList.add('hidden-page');
+
+            // Show selected page
+            document.getElementById(`page-${pageId}`).classList.remove('hidden-page');
+
+            // Update icons
+            setTimeout(() => lucide.createIcons(), 10);
+        }
+
+        // Setup drag and drop
+        function setupDragAndDrop() {
+            ['followers', 'following'].forEach(type => {
+                const dropZone = document.getElementById(`drop-${type}`);
+
+                dropZone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    dropZone.classList.add('dragover');
+                });
+
+                dropZone.addEventListener('dragleave', () => {
+                    dropZone.classList.remove('dragover');
+                });
+
+                dropZone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dropZone.classList.remove('dragover');
+
+                    if (e.dataTransfer.files.length) {
+                        handleFile(e.dataTransfer.files[0], type);
+                    }
+                });
+            });
+        }
+
+        // Handle file selection
+        function handleFileSelect(type) {
+            const input = document.getElementById(`file-${type}`);
+            if (input.files.length) {
+                handleFile(input.files[0], type);
+            }
+        }
+
+        // Tutorial Tabs
+        function setTutorialTab(tabType) {
+            const btnVideo = document.getElementById('tab-btn-video');
+            const btnText = document.getElementById('tab-btn-text');
+            const contentVideo = document.getElementById('tutorial-content-video');
+            const contentText = document.getElementById('tutorial-content-text');
+
+            if (tabType === 'video') {
+                // Activate Video tab
+                btnVideo.classList.remove('text-text-secondary', 'hover:text-text-primary', 'hover:bg-surface-highlight', 'bg-transparent');
+                btnVideo.classList.add('bg-primary', 'text-black', 'shadow-lg', 'shadow-primary/25');
+
+                btnText.classList.add('text-text-secondary', 'hover:text-text-primary', 'hover:bg-surface-highlight', 'bg-transparent');
+                btnText.classList.remove('bg-primary', 'text-black', 'shadow-lg', 'shadow-primary/25');
+
+                contentVideo.classList.remove('hidden');
+                contentText.classList.add('hidden');
+            } else {
+                // Activate Text tab
+                btnText.classList.remove('text-text-secondary', 'hover:text-text-primary', 'hover:bg-surface-highlight', 'bg-transparent');
+                btnText.classList.add('bg-primary', 'text-black', 'shadow-lg', 'shadow-primary/25');
+
+                btnVideo.classList.add('text-text-secondary', 'hover:text-text-primary', 'hover:bg-surface-highlight', 'bg-transparent');
+                btnVideo.classList.remove('bg-primary', 'text-black', 'shadow-lg', 'shadow-primary/25');
+
+                contentVideo.classList.add('hidden');
+                contentText.classList.remove('hidden');
+
+                // Pause video if playing
+                const video = document.getElementById('tutorial-player');
+                if (video) video.pause();
+            }
+        }
+
+        // Process uploaded file
+        function handleFile(file, type) {
+            if (!file.name.endsWith('.json')) {
+                showToast('Seleziona un file JSON valido', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+
+                    /* Debug logs removed */
+
+                    state[type] = data;
+
+                    // Update UI
+                    const contentEl = document.getElementById(`content-${type}`);
+                    contentEl.innerHTML = `
+                <i data-lucide="check-circle" class="w-12 h-12 mx-auto text-status-success"></i>
+                <p class="font-medium text-white">${file.name}</p>
+                <p class="text-status-success text-sm mt-1">Caricato correttamente</p>
+                <p class="text-text-muted text-xs">${type === 'followers' ? 'Follower caricati' : 'Seguiti caricati'}</p>
+            `;
+
+                    lucide.createIcons();
+                    checkAnalysisReady();
+                    showToast(`${type === 'followers' ? 'Follower' : 'Seguiti'} caricati correttamente`, 'success');
+
+                } catch (error) {
+                    console.error('File parsing error:', error);
+                    showToast('Errore nella lettura del file JSON: ' + error.message, 'error');
+                }
+            };
+            reader.onerror = () => {
+                showToast('Errore nella lettura del file', 'error');
+            };
+            reader.readAsText(file);
+        }
+
+        // Show file structure example - DEPRECATED/REMOVED
+        function showFileStructureExample() {
+            // Function removed for cleanup
+        }
+
+        // Extract users from Instagram data
+        function extractUsers(data, type) {
+            const users = [];
+
+            if (!data) return users;
+
+            // If data is already an array
+            if (Array.isArray(data)) {
+                /* Debug logs removed */
+                data.forEach((item, index) => {
+                    const user = extractUserInfo(item, index);
+                    if (user) users.push(user);
+                });
+            }
+            // If data is an object with arrays
+            else if (typeof data === 'object') {
+                // Look for arrays in the object
+                const arrayKeys = Object.keys(data).filter(key => Array.isArray(data[key]));
+
+                if (arrayKeys.length > 0) {
+                    // Use the first array found
+                    const arrayKey = arrayKeys[0];
+                    console.log(`Found array in key "${arrayKey}" with ${data[arrayKey].length} items for ${type}`);
+
+                    data[arrayKey].forEach((item, index) => {
+                        const user = extractUserInfo(item, index);
+                        if (user) users.push(user);
+                    });
+                } else {
+                    /* Debug logs removed */
+                }
+            }
+
+            /* Debug logs removed */
+
+            return users;
+        }
+
+        // Extract user info from item
+        // Extract user info from item
+        function extractUserInfo(item, index) {
+            if (!item) return null;
+            let username = '', name = '';
+
+            // Helper to clean username from URL
+            const extractFromUrl = (url) => {
+                if (!url) return '';
+                const match = url.match(/instagram\.com\/(?:_u\/)?([^\/\?#]+)/);
+                return match ? match[1] : '';
+            };
+
+            if (typeof item === 'string') {
+                username = item; name = item;
+            } else if (item.string_list_data && Array.isArray(item.string_list_data) && item.string_list_data[0]) {
+                const data = item.string_list_data[0];
+                // Value often contains the plain username
+                if (data.value && !data.value.includes('instagram.com')) {
+                    username = data.value;
+                } else if (data.href) {
+                    username = extractFromUrl(data.href);
+                } else if (data.value) {
+                    username = extractFromUrl(data.value);
+                }
+
+                name = data.value && !data.value.includes('instagram.com') ? data.value : username;
+            } else if (item.username) {
+                username = item.username; name = item.name || item.full_name || item.username;
+            } else if (item.value) {
+                username = item.value; name = item.name || item.full_name || item.value;
+            } else if (item.href) {
+                username = extractFromUrl(item.href);
+                name = item.name || item.full_name || username;
+            } else if (item.title) {
+                username = item.title; name = item.title;
+            }
+
+            // Fallback search if still empty
+            if (!username) {
+                for (const key in item) {
+                    if (typeof item[key] === 'string' && item[key].length > 0) {
+                        if (!item[key].includes(' ') && !item[key].includes('://')) {
+                            username = item[key]; name = item[key]; break;
+                        }
+                    }
+                }
+            }
+
+            // Final fallback
+            if (!username) {
+                username = `user_${index}`;
+                name = `User ${index}`;
+            }
+
+            // Clean username
+            username = username.replace(/^@/, '');
+            if (username === '_u') return null; // Filter out invalid entries
+
+            return {
+                username: username,
+                name: name || username,
+                profileUrl: `https://instagram.com/${encodeURIComponent(username)}`,
+                id: index
+            };
+        }
+
+        // Check if both files are uploaded
+        function checkAnalysisReady() {
+            elements.btnAnalyze.disabled = !(state.followers && state.following);
+        }
+
+        // Start analysis
+        function startAnalysis() {
+            if (!state.followers || !state.following) {
+                showToast('Carica entrambi i file prima di analizzare', 'error');
+                return;
+            }
+
+            // Show loading overlay
+            elements.loadingOverlay.classList.remove('hidden');
+            elements.loadingMessage.textContent = 'Analisi dei dati in corso...';
+            elements.loadingProgress.style.width = '10%';
+
+            // Disable button
+            elements.btnAnalyze.disabled = true;
+            elements.btnAnalyze.innerHTML = `<i data-lucide="loader-circle" class="w-5 h-5 inline animate-spin mr-2"></i>Analisi in corso...`;
+
+            // Perform analysis with slight delay for better UX
+            setTimeout(() => {
+                try {
+                    performAnalysis();
+                } catch (error) {
+                    console.error('Analysis error:', error);
+                    showToast('Errore durante l\'analisi: ' + error.message, 'error');
+                    resetUI();
+                }
+            }, 500);
+        }
+
+        // Perform the actual analysis
+        function performAnalysis() {
+            try {
+                elements.loadingMessage.textContent = 'Estrazione follower...';
+                elements.loadingProgress.style.width = '25%';
+
+                // Extract followers
+                const followers = extractUsers(state.followers, 'followers');
+                const followerUsernames = new Set(followers.map(user => user.username.toLowerCase()));
+
+                elements.loadingMessage.textContent = 'Estrazione seguiti...';
+                elements.loadingProgress.style.width = '50%';
+
+                // Extract following
+                const following = extractUsers(state.following, 'following');
+
+                elements.loadingMessage.textContent = 'Confronto delle liste...';
+                elements.loadingProgress.style.width = '75%';
+
+                // Find who doesn't follow back (people you follow but don't follow you)
+                const notFollowingBack = [];
+                following.forEach(user => {
+                    if (!followerUsernames.has(user.username.toLowerCase())) {
+                        notFollowingBack.push(user);
+                    }
+                });
+
+                // Find who you don't follow (people who follow you but you don't follow back)
+                const youDontFollow = [];
+                followers.forEach(user => {
+                    const isInFollowing = following.some(f =>
+                        f.username.toLowerCase() === user.username.toLowerCase());
+                    if (!isInFollowing) {
+                        youDontFollow.push(user);
+                    }
+                });
+
+                elements.loadingMessage.textContent = 'Calcolo statistiche...';
+                elements.loadingProgress.style.width = '90%';
+
+                // Create analysis object
+                const analysis = {
+                    id: Date.now(),
+                    date: new Date().toLocaleString('it-IT'),
+                    following: following,
+                    followers: followers,
+                    notFollowingBack: notFollowingBack,
+                    youDontFollow: youDontFollow,
+                    followingCount: following.length,
+                    followersCount: followers.length,
+                    notFollowingBackCount: notFollowingBack.length,
+                    youDontFollowCount: youDontFollow.length,
+                    mutualFollowsCount: following.length - notFollowingBack.length,
+                    followRatio: followers.length > 0 ?
+                        Math.min(100, (followers.length / following.length) * 100) : 0,
+                    followbackRate: following.length > 0 ?
+                        ((following.length - notFollowingBack.length) / following.length * 100) : 0
+                };
+
+                state.currentAnalysis = analysis;
+
+                // Save to history
+                state.history.unshift(analysis);
+                if (state.history.length > 10) state.history = state.history.slice(0, 10);
+                localStorage.setItem('followcheck_history', JSON.stringify(state.history));
+
+                // Update results display
+                displayAnalysisOverview(analysis);
+
+                // Show results page
+                showPage('results');
+
+                // New rendering
+                renderCurrentView();
+
+                // Hide loading
+                setTimeout(() => {
+                    elements.loadingOverlay.classList.add('hidden');
+                    elements.loadingProgress.style.width = '0%';
+                }, 300);
+
+                // Reset button
+                resetUI();
+
+                showToast(`Analisi completata! Trovati ${notFollowingBack.length} che non ti seguono`, 'success');
+
+            } catch (error) {
+                console.error('Analysis error:', error);
+                showToast('Errore durante l\'analisi: ' + error.message, 'error');
+                elements.loadingOverlay.classList.add('hidden');
+                resetUI();
+            }
+        }
+
+        // Reset UI after analysis
+        function resetUI() {
+            elements.btnAnalyze.innerHTML = `Analizza Ora <i data-lucide="chevron-right" class="w-5 h-5 inline ml-2"></i>`;
+            checkAnalysisReady();
+        }
+
+        // New: Display only the overview stats
+        function displayAnalysisOverview(analysis) {
+            document.getElementById('analysis-date').textContent = analysis.date;
+            document.getElementById('following-count').textContent = analysis.followingCount;
+            document.getElementById('followers-count').textContent = analysis.followersCount;
+            document.getElementById('not-following-back-count').textContent = analysis.notFollowingBackCount;
+            document.getElementById('mutual-follows-count').textContent = analysis.mutualFollowsCount;
+            document.getElementById('tab-not-following-count').textContent = analysis.notFollowingBackCount;
+            document.getElementById('tab-you-dont-follow-count').textContent = analysis.youDontFollowCount;
+            document.getElementById('follow-ratio').textContent = `${Math.round(analysis.followRatio)}%`;
+            document.getElementById('follow-ratio-bar').style.width = `${Math.min(100, analysis.followRatio)}%`;
+            document.getElementById('followback-rate').textContent = `${Math.round(analysis.followbackRate)}%`;
+        }
+
+        // New: Core rendering logic
+        function renderCurrentView() {
+            if (!state.currentAnalysis) return;
+
+            // determine list to show
+            let list = state.view.currentTab === 'not-following-back'
+                ? state.currentAnalysis.notFollowingBack
+                : state.currentAnalysis.youDontFollow;
+
+            // set titles
+            const titles = {
+                'not-following-back': { title: 'Persone che segui ma non ti seguono', desc: 'Queste persone segui ma loro non seguono te' },
+                'you-dont-follow': { title: 'Persone che ti seguono ma non segui', desc: 'Queste persone ti seguono ma tu non le segui' }
+            };
+            document.getElementById('current-list-title').innerHTML = `
+        <i data-lucide="${state.view.currentTab === 'not-following-back' ? 'user-minus' : 'user-x'}" class="w-5 h-5 ${state.view.currentTab === 'not-following-back' ? 'text-status-error' : 'text-status-warning'}"></i>
+        ${titles[state.view.currentTab].title}
+    `;
+            document.getElementById('current-list-desc').textContent = titles[state.view.currentTab].desc;
+
+            // Filter
+            if (state.view.searchQuery) {
+                const q = state.view.searchQuery.toLowerCase();
+                list = list.filter(u => u.username.toLowerCase().includes(q) || u.name.toLowerCase().includes(q));
+            }
+
+            // Sort
+            list.sort((a, b) => {
+                let valA, valB;
+                if (state.view.sortBy === 'index') {
+                    valA = list.indexOf(a); valB = list.indexOf(b); // Keep original order stable
+                } else {
+                    valA = a[state.view.sortBy].toLowerCase();
+                    valB = b[state.view.sortBy].toLowerCase();
+                }
+
+                if (valA < valB) return state.view.sortOrder === 'asc' ? -1 : 1;
+                if (valA > valB) return state.view.sortOrder === 'asc' ? 1 : -1;
+                return 0;
+            });
+
+            // Check empty/success states
+            const tableBody = document.getElementById('results-table-body');
+            const emptyState = document.getElementById('empty-state');
+            const successState = document.getElementById('success-state');
+            const paginationControls = document.getElementById('pagination-controls');
+
+            // Reset view
+            tableBody.innerHTML = '';
+            emptyState.classList.add('hidden');
+            successState.classList.add('hidden');
+            paginationControls.classList.add('hidden');
+
+            if (list.length === 0) {
+                if (state.view.searchQuery) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    successState.classList.remove('hidden');
+                    document.getElementById('success-message').textContent = state.view.currentTab === 'not-following-back'
+                        ? "Tutte le persone che segui ti seguono a loro volta."
+                        : "Segui tutti coloro che ti seguono.";
+                }
+                document.getElementById('showing-range').textContent = '0-0';
+                document.getElementById('total-items').textContent = '0';
+                return;
+            }
+
+            // Pagination
+            const totalItems = list.length;
+            const totalPages = Math.ceil(totalItems / state.view.itemsPerPage);
+
+            // Ensure current page is valid
+            if (state.view.currentPage > totalPages) state.view.currentPage = 1;
+
+            const startIdx = (state.view.currentPage - 1) * state.view.itemsPerPage;
+            const endIdx = Math.min(startIdx + state.view.itemsPerPage, totalItems);
+            const pageItems = list.slice(startIdx, endIdx);
+
+            // Render Table
+            let html = '';
+            pageItems.forEach((user, i) => {
+                html += `
+            <tr class="result-item border-t border-border">
+                <td class="p-4 text-text-muted text-sm">${startIdx + i + 1}</td>
+                <td class="p-4 font-mono text-text-primary">${escapeHtml(user.username)}</td>
+                <td class="p-4 text-text-secondary">${escapeHtml(user.name)}</td>
+                <td class="p-4">
+                    <a href="${user.profileUrl}" target="_blank" class="inline-flex items-center gap-2 bg-surface hover:bg-surface-highlight px-3 py-1.5 rounded-md text-sm transition-colors text-text-secondary hover:text-text-primary">
+                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                    </a>
+                    <button onclick="copyUsername('${escapeHtml(user.username)}')" class="ml-2 inline-flex items-center gap-2 bg-surface hover:bg-surface-highlight px-3 py-1.5 rounded-md text-sm transition-colors text-text-secondary hover:text-text-primary">
+                        <i data-lucide="copy" class="w-3 h-3"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+            });
+            tableBody.innerHTML = html;
+
+            // Update Stats & Controls
+            document.getElementById('showing-range').textContent = `${startIdx + 1}-${endIdx}`;
+            document.getElementById('total-items').textContent = totalItems;
+
+            if (totalPages > 1) {
+                paginationControls.classList.remove('hidden');
+                paginationControls.classList.add('flex');
+                document.getElementById('page-display').textContent = `Pagina ${state.view.currentPage} di ${totalPages}`;
+                document.getElementById('btn-prev').disabled = state.view.currentPage === 1;
+                document.getElementById('btn-next').disabled = state.view.currentPage === totalPages;
+            }
+
+            lucide.createIcons();
+        }
+
+        // Search Handler
+        let searchDebounce;
+        function handleSearch(query) {
+            clearTimeout(searchDebounce);
+            searchDebounce = setTimeout(() => {
+                state.view.searchQuery = query;
+                state.view.currentPage = 1;
+                renderCurrentView();
+            }, 300);
+        }
+
+        // Sort Handler
+        function handleSort(field) {
+            if (state.view.sortBy === field) {
+                state.view.sortOrder = state.view.sortOrder === 'asc' ? 'desc' : 'asc';
+            } else {
+                state.view.sortBy = field;
+                state.view.sortOrder = 'asc';
+            }
+            renderCurrentView();
+        }
+
+        // Page Change Handler
+        function changePage(delta) {
+            state.view.currentPage += delta;
+            renderCurrentView();
+        }
+
+        // Switch between tabs
+        function switchTab(tabName) {
+            // Styling
+            const tab1 = document.getElementById('tab-not-following-back');
+            const tab2 = document.getElementById('tab-you-dont-follow');
+
+            if (tabName === 'not-following-back') {
+                tab1.classList.add('border-primary', 'text-primary', 'bg-primary/10');
+                tab1.classList.remove('border-transparent', 'text-text-secondary');
+                tab2.classList.remove('border-primary', 'text-primary', 'bg-primary/10');
+                tab2.classList.add('border-transparent', 'text-text-secondary');
+            } else {
+                tab2.classList.add('border-primary', 'text-primary', 'bg-primary/10');
+                tab2.classList.remove('border-transparent', 'text-primary', 'bg-primary/10');
+                tab1.classList.remove('border-primary', 'text-primary', 'bg-primary/10');
+                tab1.classList.add('border-transparent', 'text-text-secondary');
+            }
+
+            // State Update
+            state.view.currentTab = tabName;
+            state.view.currentPage = 1;
+            state.view.searchQuery = '';
+            document.getElementById('search-input').value = '';
+
+            renderCurrentView();
+        }
+
+        // Copy username to clipboard
+        function copyUsername(username) {
+            navigator.clipboard.writeText(username)
+                .then(() => showToast(`Copiato: ${username}`, 'success'))
+                .catch(err => showToast('Errore nella copia', 'error'));
+        }
+
+        // Copy all results to clipboard
+        function copyResults() {
+            if (!state.currentAnalysis) return;
+
+            const list = state.view.currentTab === 'not-following-back'
+                ? state.currentAnalysis.notFollowingBack
+                : state.currentAnalysis.youDontFollow;
+
+            const usernames = list.map(user => user.username);
+            const text = usernames.join('\n');
+
+            navigator.clipboard.writeText(text)
+                .then(() => showToast(`${usernames.length} usernames copiati`, 'success'))
+                .catch(err => showToast('Errore nella copia', 'error'));
+        }
+
+        // Export results to CSV
+        function exportResults() {
+            if (!state.currentAnalysis) return;
+
+            const list = state.view.currentTab === 'not-following-back'
+                ? state.currentAnalysis.notFollowingBack
+                : state.currentAnalysis.youDontFollow;
+
+            const headers = ['Username', 'Name', 'Profile URL'];
+            const rows = list.map(item => [item.username, item.name, item.profileUrl]);
+
+            const csvContent = [headers.join(','), ...rows.map(row => row.map(cell => `"${cell}"`).join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+
+            link.setAttribute('href', url);
+            link.setAttribute('download', `followcheck_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('CSV esportato con successo', 'success');
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Update history display
+        function updateHistoryDisplay() {
+            const historyList = document.getElementById('history-list');
+            if (state.history.length === 0) {
+                historyList.innerHTML = `
+            <div class="text-center py-12">
+                <i data-lucide="history" class="w-16 h-16 text-text-muted mx-auto mb-4"></i>
+                <h4 class="font-heading text-lg font-bold mb-2">Nessuna analisi salvata</h4>
+                <p class="text-text-secondary mb-4">Le tue analisi future appariranno qui</p>
+                <button onclick="showPage('landing')" class="text-primary hover:text-primary-hover font-medium">
+                    Esegui la tua prima analisi
+                </button>
+            </div>
+        `;
+                return;
+            }
+
+            let historyHTML = '<div class="space-y-4">';
+            state.history.forEach((analysis, index) => {
+                historyHTML += `
+            <div class="glass rounded-lg p-4 hover:bg-white/5 transition-colors cursor-pointer" onclick="loadAnalysis(${index})">
+                <div class="flex justify-between items-start mb-2">
+                    <div><h4 class="font-medium">Analisi del ${analysis.date}</h4><p class="text-text-secondary text-sm">ID: ${analysis.id}</p></div>
+                    <span class="px-2 py-1 rounded-full text-xs ${analysis.notFollowingBackCount > 0 ? 'bg-status-error/20 text-status-error' : 'bg-status-success/20 text-status-success'}">${analysis.notFollowingBackCount} non ti seguono</span>
+                </div>
+                <div class="grid grid-cols-3 gap-4 text-sm">
+                    <div><p class="text-text-secondary">Seguiti</p><p class="font-medium">${analysis.followingCount}</p></div>
+                    <div><p class="text-text-secondary">Follower</p><p class="font-medium">${analysis.followersCount}</p></div>
+                    <div><p class="text-text-secondary">Rapporto</p><p class="font-medium">${Math.round(analysis.followRatio)}%</p></div>
+                </div>
+            </div>`;
+            });
+            historyHTML += '</div>';
+            historyList.innerHTML = historyHTML;
+            setTimeout(() => lucide.createIcons(), 10);
+        }
+
+        // Load analysis from history
+        function loadAnalysis(index) {
+            if (state.history[index]) {
+                state.currentAnalysis = state.history[index];
+                displayAnalysisOverview(state.currentAnalysis);
+                showPage('results');
+                renderCurrentView();
+            }
+        }
+
+        // Toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-message');
+            toast.className = `toast toast-${type} show`;
+            msg.textContent = message;
+            let iconHTML = type === 'success' ? '<i data-lucide="check-circle" class="text-status-success w-5 h-5"></i>' : type === 'error' ? '<i data-lucide="alert-circle" class="text-status-error w-5 h-5"></i>' : '<i data-lucide="info" class="text-status-info w-5 h-5"></i>';
+            icon.innerHTML = iconHTML;
+            lucide.createIcons();
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+
+</body>
+
+</html>
