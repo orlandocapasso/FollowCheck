@@ -2,7 +2,7 @@
 
 **Analisi sicura e semplice dei tuoi follower Instagram.**
 
-FollowCheck è uno strumento web che ti permette di analizzare i tuoi file di dati di Instagram (follower e seguiti) per scoprire chi non ti segue. 
+FollowCheck è uno strumento web che ti permette di analizzare tramite i tuoi file di dati di Instagram (follower e seguiti) per scoprire chi non ti segue. 
 
 ## ✨ Funzionalità
 
@@ -24,3 +24,4 @@ Basta scaricare il file `index_standalone.html` e aprirlo con un browser qualsia
 
 ---
 Realizzato con ❤️ per la privacy degli utenti.
+
